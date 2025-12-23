@@ -1,4 +1,6 @@
 {
+  "breadcrumbs.filePath": "on",
+  "editor.stickyScroll.enabled": true,
   // --- AUTOFIX & FORMATTING ---
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -10,13 +12,11 @@
   "editor.quickSuggestions": {
     "strings": "on"
   },
-
   // --- TYPESCRIPT & JAVASCRIPT ---
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "javascript.updateImportsOnFileMove.enabled": "always",
   "typescript.updateImportsOnFileMove.enabled": "always",
-
   // --- NEXT.JS APP ROUTER INNOVATION ---
   // This helps you distinguish between 50 files named "page.tsx" or "layout.tsx"
   "workbench.editor.customLabels.patterns": {
@@ -26,7 +26,6 @@
     "**/app/**/error.tsx": "${dirname} - Error",
     "**/app/**/route.ts": "${dirname} - Route"
   },
-
   // --- TAILWIND CSS (Best Practice) ---
   "tailwindCSS.includeLanguages": {
     "typescript": "javascript",
@@ -38,34 +37,53 @@
     "ngClass",
     ".*ClassName"
   ],
-
   // --- CLEAN UI & PERFORMANCE ---
   "files.exclude": {
-    "**/.next": true,
-    "**/.turbo": true,
+    // 1. The Heavy Stuff
     "**/node_modules": true,
-    ".dockerignore": true,
-    ".gitignore": true,
-    ".eslintcache": true,
-    ".git": true,
-    "package-lock.json": true
+    "**/.next": true,
+    "**/dist": true,
+    // 2. Prisma 7 Generated Files
+    "generated": true,
+    "prisma/migrations": true,
+    // 3. Environment & Local Tooling
+    "**/.DS_Store": true,
+    "**/.git": true,
+    "**/package-lock.json": true,
+    "**/tsconfig.tsbuildinfo": true,
+    ".husky": true
+  },
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    // 1. The "Project Brain" (Main grouping)
+    "package.json": "package-lock.json, .npmrc, .nvmrc, tsconfig.json, tsconfig.tsbuildinfo, .prettierrc, .prettierignore, .editorconfig, .lintstagedrc.mjs, prisma.config.ts, .env, .env.example, .gitignore, eslint.config.mjs",
+    // 2. The "App Engine" (Next.js & Styling)
+    "next.config.ts": "next-env.d.ts, postcss.config.mjs, tailwind.config.ts, components.json",
+    "Dockerfile": "docker-compose.yml, docker-compose.override.yml, .dockerignore"
   },
   "search.exclude": {
     "**/.next": true,
     "**/node_modules": true,
     "**/package-lock.json": true,
-    "**/pnpm-lock.yaml": true
+    "**/pnpm-lock.yaml": true,
+    "**/generated": true
   },
   // Enable ESLint as a formatter where applicable
   "eslint.format.enable": true,
-  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
   "eslint.validate": [
     "javascript",
     "javascriptreact",
     "typescript",
     "typescriptreact"
   ],
-
   // Use ESLint as default formatter for JS/TS; adjust if you prefer Prettier
   "[javascript]": {
     "editor.defaultFormatter": "dbaeumer.vscode-eslint"
@@ -74,25 +92,42 @@
     "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescriptreact]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-
-  // Some defaults for Markdown / JSON / etc
   "[json]": {
-    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true
   },
   "[markdown]": {
     "editor.trimAutoWhitespace": true,
     "files.trimTrailingWhitespace": true
   },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[prisma]": {
+    "editor.defaultFormatter": "Prisma.prisma",
+    "editor.formatOnSave": true
+  },
   "deepscan.enable": true,
-  "cSpell.words": ["storyarc"]
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact",
+    "typescript": "typescriptreact"
+  },
+  "cSpell.words": [
+    "addgroup",
+    "adduser",
+    "healthcheck",
+    "isready",
+    "nextjs",
+    "storyarc"
+  ]
 }

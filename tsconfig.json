@@ -14,8 +14,11 @@
     "jsx": "react-jsx",
     "incremental": true,
     "plugins": [{ "name": "next" }],
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@prismax/client": ["./lib/generated/prisma/index"], // Point directly to the index file
+      "@prismax/client/*": ["./lib/generated/prisma/*"] // Allow deep imports if needed
     },
     "noUnusedLocals": true, // Errors if you declare a variable but don't use it
     "noUnusedParameters": true, // Errors if a function has an unused argument
