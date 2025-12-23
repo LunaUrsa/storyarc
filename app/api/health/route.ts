@@ -1,5 +1,5 @@
 // app/api/health/route.ts
-import prisma from '@/prisma/prisma'; // Use your new location!
+import prisma from '@/prisma/prisma';
 import { NextResponse } from 'next/server';
 
 export async function GET() {

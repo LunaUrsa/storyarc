@@ -8,6 +8,8 @@ declare global {
       DB_NAME: string;
       DB_PORT: string;
       DATABASE_URL: string;
+      TMDB_API_KEY: string;
+      TMDB_TOKEN: string;
       NODE_ENV: 'development' | 'production' | 'test';
     }
   }
