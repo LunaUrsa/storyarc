@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ESNext",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -13,14 +13,17 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./*"]
-    }
+    },
+    "noUnusedLocals": true, // Errors if you declare a variable but don't use it
+    "noUnusedParameters": true, // Errors if a function has an unused argument
+    "noImplicitReturns": true, // Ensures every path in a function returns a value
+    "noFallthroughCasesInSwitch": true, // Prevents accidental switch-case bugs
+    "noImplicitOverride": true, // Forces you to use 'override' keyword in classes
+    "noPropertyAccessFromIndexSignature": true, // Prevents 'obj.anything' if not defined
+    "verbatimModuleSyntax": true // The modern way to handle 'import type' (stricter)
   },
   "include": [
     "next-env.d.ts",

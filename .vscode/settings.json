@@ -1,3 +1,98 @@
 {
-    "deepscan.enable": true
+  // --- AUTOFIX & FORMATTING ---
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.addMissingImports": "explicit",
+    "source.organizeImports": "always"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+
+  // --- TYPESCRIPT & JAVASCRIPT ---
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  // --- NEXT.JS APP ROUTER INNOVATION ---
+  // This helps you distinguish between 50 files named "page.tsx" or "layout.tsx"
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/page.tsx": "${dirname} - Page",
+    "**/app/**/layout.tsx": "${dirname} - Layout",
+    "**/app/**/loading.tsx": "${dirname} - Loading",
+    "**/app/**/error.tsx": "${dirname} - Error",
+    "**/app/**/route.ts": "${dirname} - Route"
+  },
+
+  // --- TAILWIND CSS (Best Practice) ---
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  },
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "ngClass",
+    ".*ClassName"
+  ],
+
+  // --- CLEAN UI & PERFORMANCE ---
+  "files.exclude": {
+    "**/.next": true,
+    "**/.turbo": true,
+    "**/node_modules": true,
+    ".dockerignore": true,
+    ".gitignore": true,
+    ".eslintcache": true,
+    ".git": true,
+    "package-lock.json": true
+  },
+  "search.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/package-lock.json": true,
+    "**/pnpm-lock.yaml": true
+  },
+  // Enable ESLint as a formatter where applicable
+  "eslint.format.enable": true,
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+
+  // Use ESLint as default formatter for JS/TS; adjust if you prefer Prettier
+  "[javascript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+
+  // Some defaults for Markdown / JSON / etc
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.formatOnSave": true
+  },
+  "[markdown]": {
+    "editor.trimAutoWhitespace": true,
+    "files.trimTrailingWhitespace": true
+  },
+  "deepscan.enable": true,
+  "cSpell.words": ["storyarc"]
 }
