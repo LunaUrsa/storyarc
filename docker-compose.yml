@@ -1,4 +1,29 @@
 services:
+  storyarc:
+    container_name: storyarc
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://${DB_USER}:${DB_PASSWORD}@storyarc_db:5432/${DB_NAME}"
+      WATCHPACK_POLLING: "true"
+      NODE_ENV: development
+    depends_on:
+      storyarc_db:
+        condition: service_healthy
+    restart: always
+    volumes:
+      - .:/app # Map current dir to app dir in container
+      - /app/node_modules # Anonymous volume to keep container's modules
+      - /app/.next # Anonymous volume so local .next doesn't clash
+    command: >
+      sh -c "npm run dev"
+
   storyarc_db:
     image: postgres:17-alpine
     container_name: storyarc_db
@@ -8,30 +33,14 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      - '${DB_PORT}:5432'
+      - "${DB_PORT}:5432"
     volumes:
       - storyarc_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_NAME}']
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 5
-
-  storyarc:
-    container_name: storyarc
-    env_file:
-      - .env
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - '3000:3000'
-    environment:
-      DATABASE_URL: 'postgresql://${DB_USER}:${DB_PASSWORD}@storyarc_db:5432/${DB_NAME}'
-    depends_on:
-      storyarc_db:
-        condition: service_healthy
-    restart: always
 
 volumes:
   storyarc_data:

@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "prisma": {
+    "schema": "prisma/schema.prisma",
+    "seed": "ts-node ./prisma/seed.ts"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "npm run type-check && next build",
@@ -14,10 +18,10 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "clean": "rimraf .next node_modules",
-    "docker:up": "docker compose up -d",
+    "docker:up": "docker compose up -d --force-recreate --build ",
     "docker:down": "docker compose down",
     "docker:build": "docker compose build --no-cache",
-    "docker:logs": "docker compose logs -f",
+    "docker:logs": "docker compose logs -f -n 100",
     "db:generate": "npx prisma generate",
     "db:migrate": "npx prisma migrate dev",
     "db:deploy": "npx prisma migrate deploy",
