@@ -1,9 +1,6 @@
 import { getCreditDate } from '@/lib/dates';
 import { getPersonCredits } from '@/lib/tmdb';
 
-type CreditsResponse = Awaited<ReturnType<typeof getPersonCredits>>;
-type CastMember = CreditsResponse['cast'][number];
-
 export default async function ActorPage({
   params,
 }: {

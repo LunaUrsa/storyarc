@@ -14,7 +14,6 @@
     "jsx": "react-jsx",
     "incremental": true,
     "plugins": [{ "name": "next" }],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
       "@prismax/client": ["./lib/generated/prisma/index"], // Point directly to the index file
